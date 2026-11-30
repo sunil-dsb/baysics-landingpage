@@ -1,26 +1,172 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ------------------------------------------------------------------
+   baysics design system
+   All colours, type, radii, shadows and motion live here as tokens.
+   Components only use the utilities these tokens generate.
+------------------------------------------------------------------- */
+@theme {
+  /* Surfaces */
+  --color-paper: #fbf7ef;
+  --color-sand: #f0e7d7;
+  --color-sand-soft: #f3eee4;
+  --color-white: #ffffff;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Ink */
+  --color-ink: #370808;
+  --color-ink-soft: #5b3a35;
+  --color-ink-muted: #766660;
+  --color-ink-deep: #1a0d0b;
+  --color-line: rgb(55 8 8 / 0.14);
+  --color-line-strong: rgb(55 8 8 / 0.25);
+  --color-cream: #fff9eb;
+  --color-ui-ink: #2a1a17;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Product UI details (hero moments, previews) */
+  --color-chat: #eef1fb;
+  --color-chat-ink: #3f4aa8;
+  --color-pdf: #c8423a;
+  --color-dash: #d9cfbf;
+  --color-dash-bg: #faf6ee;
+  --color-window-dot: #d9cfbf;
+  --color-sage: #eef5e3;
+
+  /* Feedback */
+  --color-error: #b42318;
+
+  /* Brand */
+  --color-tomato: #c4401f;
+  --color-tomato-dark: #a8341a;
+  --color-agave: #1d4a34;
+  --color-blue: #2f5bd3;
+  --color-yolk: #f8e47d;
+
+  /* Pastels (for tints only, never text) */
+  --color-lavender: #e8dcf7;
+  --color-sky: #d6e3ff;
+  --color-lime: #d9efb4;
+  --color-butter: #fbeea8;
+  --color-peach: #fbd9cc;
+  --color-rose: #fbe9e4;
+  --color-mint: #e6f1dc;
+
+  /* Pastel ink pairs (pass 4.5:1 on their pastel) */
+  --color-sky-ink: #1f3f8b;
+  --color-lime-ink: #1d4a34;
+  --color-butter-ink: #6e5200;
+  --color-peach-ink: #a8311b;
+  --color-rose-ink: #6b1d0e;
+  --color-mint-ink: #123824;
+
+  /* Type */
+  --font-display: var(--font-roslindale), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-suisse), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+
+  --text-display: clamp(2.5rem, 1.6rem + 3.2vw, 4.5rem);
+  --text-display--line-height: 0.95;
+  --text-h2: clamp(2.375rem, 1.6rem + 3.2vw, 4rem);
+  --text-h2--line-height: 0.98;
+  --text-h3: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
+  --text-h3--line-height: 1.04;
+  --text-h4: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+  --text-h4--line-height: 1.08;
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-lead--line-height: 1.45;
+
+  /* Layout */
+  --container-site: 75rem;
+
+  /* Radii */
+  --radius-card: 1.375rem;
+  --radius-panel: 1.75rem;
+
+  /* Shadows */
+  --shadow-ring: 0 0 0 1px var(--color-line);
+  --shadow-pop: 0 40px 80px -30px rgb(0 0 0 / 0.55);
+  --shadow-soft: 0 30px 60px -40px rgb(55 8 8 / 0.35);
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-marquee: marquee 80s linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  :where(a, button, input, select, textarea, summary):focus-visible {
+    @apply outline-2 outline-offset-3 outline-blue;
+  }
+  :where([id]) {
+    scroll-margin-top: 5.5rem;
+  }
+  ::selection {
+    @apply bg-yolk text-ink;
+  }
+}
+
+/* Display serif defaults: light weight, slightly tight. Utilities
+   such as font-normal still win because this sits in the base layer. */
+@layer base {
+  .font-display {
+    font-weight: 300;
+    letter-spacing: -0.01em;
+  }
+}
+
+@utility text-balance-safe {
+  text-wrap: balance;
+}
+
+/* Hide scrollbars on horizontally scrolling rows without removing scroll */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Start the first hero card's upload motion from the rendered HTML, before
+   Framer Motion hydrates the client component. Framer Motion uses matching
+   timings so later card replays look the same. */
+@keyframes hero-upload-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes hero-upload-label-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes hero-upload-label-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-upload-progress {
+  animation: hero-upload-progress 1.2s 350ms cubic-bezier(0.3, 0.6, 0.3, 1) both;
+}
+.hero-upload-swap > span:first-child {
+  animation: hero-upload-label-out 200ms 350ms both;
+}
+.hero-upload-swap > span:last-child {
+  animation: hero-upload-label-in 300ms 400ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-upload-progress,
+  .hero-upload-swap > span:first-child,
+  .hero-upload-swap > span:last-child {
+    animation: none;
+  }
 }
