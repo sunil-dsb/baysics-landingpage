@@ -18,8 +18,8 @@ export const site = {
   /** WhatsApp click-to-chat link. Replace with https://wa.me/<number> */
   whatsapp: "https://wa.me/",
   /** The baysics app sign-in. */
-  login: "https://lms.dsbitteam.in/en/login",
-  accessibilityEmail: "[accessibility email]",
+  login: "https://lms.baysics.app/en/login",
+  accessibilityEmail: "support@baysics.app",
   privacyUrl: "/privacy",
   termsUrl: "/terms",
   keywords: [

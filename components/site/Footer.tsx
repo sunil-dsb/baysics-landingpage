@@ -44,10 +44,13 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col gap-1.5 text-[13px] text-ink-soft md:mt-15 md:flex-row md:justify-between md:gap-6">
           <p id="accessibility">
-            © 2026 baysics. Made in Vancouver. Accessibility: we design to WCAG 2.2 AA. Found a barrier? Email{" "}
+            © 2026 baysics. Made in Vancouver. Accessibility: we design to WCAG 2.2 AA. Found a barrier? Email {" "}
             {site.accessibilityEmail}.
           </p>
-          <p>A {site.maker} product</p>
+          <a href="https://www.designingsolutions.co.in/" className={`${linkClass} inline-flex items-center gap-1.5`} target="_blank" rel="noopener noreferrer">
+            <Image src="/images/logo.webp" width={16} height={16} alt="" aria-hidden="true" />
+            A {site.maker} product
+          </a>
         </div>
 
         <div className="relative" aria-hidden="true">
