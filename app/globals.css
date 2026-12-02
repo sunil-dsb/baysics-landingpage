@@ -60,7 +60,7 @@
 
   /* Type */
   --font-display: var(--font-roslindale), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-suisse), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
 
   --text-display: clamp(2.5rem, 1.6rem + 3.2vw, 4.5rem);
   --text-display--line-height: 0.95;

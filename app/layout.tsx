@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
 import localFont from "next/font/local";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
@@ -19,13 +20,10 @@ const roslindale = localFont({
   adjustFontFallback: "Times New Roman",
 });
 
-const suisse = localFont({
-  src: "./fonts/Suisse.woff2",
-  weight: "400",
+const inter = Inter({
+  subsets: ["latin"],
   display: "swap",
-  variable: "--font-suisse",
-  fallback: ["Helvetica", "Arial", "sans-serif"],
-  adjustFontFallback: "Arial",
+  variable: "--font-inter",
 });
 
 export const metadata: Metadata = {
@@ -61,7 +59,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-CA" className={`${roslindale.variable} ${suisse.variable}`}>
+    <html lang="en-CA" className={`${roslindale.variable} ${inter.variable}`}>
       <body>
         <a
           href="#main"

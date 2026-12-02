@@ -52,7 +52,7 @@ hand-written inline CSS in the components.
 - Colours: `paper`, `white`, `ink`, `ink-soft`, `ink-muted`, `sand`, `tomato`, `agave`, `blue`, `yolk`, plus
   pastels (`lavender`, `sky`, `lime`, `butter`, `peach`, `rose`, `mint`), each with a matching `*-ink` text colour
   that passes 4.5:1 on it.
-- Type: `font-display` (Roslindale) for page and section headings only (H1, H2, section H3); `font-sans` (Suisse) for everything else, including titles inside cards; fluid sizes `text-display`, `text-h2`, `text-h3`,
+- Type: `font-display` (Roslindale) for page and section headings only (H1, H2, section H3); `font-sans` (Inter) for everything else, including titles inside cards; fluid sizes `text-display`, `text-h2`, `text-h3`,
   `text-h4` and `text-lead`.
 - Radii `rounded-card` and `rounded-panel`; shadows `shadow-ring`, `shadow-pop` and `shadow-soft`; animation
   `animate-marquee`.
