@@ -9,16 +9,19 @@ export const site = {
   shortDescription:
     "Restaurant LMS for recipes, service standards and staff training, in English and Spanish.",
   description:
-    "baysics is the restaurant LMS that turns your recipes, service standards and food-safety rules into training for every role. Kitchen, servers, bar and managers learn the same way, in English and Spanish. Made in Vancouver.",
+    "baysics is the restaurant LMS that turns your recipes, service standards and food-safety rules into training for every role. Kitchen, servers, bar and managers learn the same way, in English and Spanish.",
   locale: "en_CA",
   city: "Vancouver",
   region: "BC",
   country: "CA",
   maker: "Designing Solutions",
+  makerUrl: "https://www.designingsolutions.co.in/",
+  makerLogo: "https://www.designingsolutions.co.in/logo.png",
   /** WhatsApp click-to-chat link. Replace with https://wa.me/<number> */
   whatsapp: "https://wa.me/",
   /** The baysics app sign-in. */
-  login: "https://lms.baysics.app/en/login",
+  login: "https://lms.dsbitteam.in/en/login",
+  /** Support and accessibility contact. */
   accessibilityEmail: "support@baysics.app",
   privacyUrl: "/privacy",
   termsUrl: "/terms",
@@ -42,7 +45,7 @@ export const site = {
 } as const;
 
 export const nav = [
-  { label: "Product", href: "/#recipes" },
+  { label: "Features", href: "/#recipes" },
   { label: "Security", href: "/#safe" },
   { label: "Pricing", href: "/pricing" },
   { label: "FAQ", href: "/#faq" },

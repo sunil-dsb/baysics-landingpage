@@ -27,7 +27,7 @@ export const landingFaqs: Faq[] = [
   },
   {
     q: "What if my team won't use it?",
-    a: "Start with one location. Training takes a few minutes a day on their own phone, and overdue training goes straight to the manager.",
+    a: "Each lesson takes a few minutes on their own phone, in English or Spanish, and only shows what their role needs. You see who has not started, so you can nudge them before service.",
   },
   {
     q: "Who can see our recipes?",

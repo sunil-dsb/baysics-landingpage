@@ -106,7 +106,7 @@ Still to do by hand: a screen reader pass with NVDA or VoiceOver.
 - [ ] `[$X]` prices and `[currency]` in `app/pricing/page.tsx`. Then add `offers` to `softwareSchema` in `lib/schema.ts`.
 - [ ] Contract terms (pricing FAQ) and the real privacy policy and terms. Then remove `index: false`.
 - [ ] WhatsApp number (`lib/site.ts` › `whatsapp`).
-- [ ] `[accessibility email]` (`lib/site.ts`).
+- [x] Support / accessibility email: support@baysics.app (`lib/site.ts`).
 - [x] Log in links to https://lms.dsbitteam.in/en/login (`lib/site.ts` › `login`).
 - [ ] Connect the demo form to an inbox or CRM (`app/demo/actions.ts`, see the TODO there). Under CASL, only
       subscribe people who ticked the updates box, and include a mailing address and an unsubscribe link in every email.

@@ -11,28 +11,28 @@ const foods = [
   { src: "/images/food-avocado.webp", w: 360, h: 257, className: "right-[3%] top-[26%] w-[11%] -rotate-[8deg]" },
 ];
 
-const linkClass = "py-1 transition-colors hover:text-tomato";
+const linkClass = "inline-flex min-h-11 items-center transition-colors hover:text-tomato";
 
 export function Footer() {
   return (
     <footer className="overflow-hidden border-t border-line px-5 pt-12 sm:px-7 md:pt-18 lg:px-10">
       <div className="mx-auto max-w-[90rem]">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-8 text-[15px] leading-[1.9] md:grid-cols-[2fr_1.2fr_1fr_1fr] md:gap-10">
-          <p className="col-span-2 max-w-80 text-lg leading-snug md:col-span-1">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 text-base leading-normal md:grid-cols-[2fr_1.2fr_1fr_1fr] md:gap-10">
+          <p className="col-span-2 max-w-80 text-base leading-snug md:col-span-1">
             Recipes, procedures and training for restaurant teams.
           </p>
           <div className="flex flex-col">
             <h2 className="text-ink-soft">Product</h2>
             <Link href="/#recipes" className={linkClass}>Recipes</Link>
             <Link href="/#training" className={linkClass}>Training</Link>
-            <span className="py-1">Attendance (soon)</span>
-            <span className="py-1">Payroll (soon)</span>
+            <span className="inline-flex min-h-11 items-center">Attendance (soon)</span>
+            <span className="inline-flex min-h-11 items-center">Payroll (soon)</span>
           </div>
           <div className="flex flex-col">
             <h2 className="text-ink-soft">Company</h2>
             <Link href="/pricing" className={linkClass}>Pricing</Link>
             <Link href="/#safe" className={linkClass}>Security</Link>
-            <a href={site.whatsapp} className={linkClass}>Contact</a>
+            <a href={site.whatsapp} className={linkClass}>WhatsApp us</a>
             <Link href="/demo" className={linkClass}>Book a demo</Link>
           </div>
           <div className="flex flex-col">
@@ -42,14 +42,26 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-1.5 text-[13px] text-ink-soft md:mt-15 md:flex-row md:justify-between md:gap-6">
+        <div className="mt-12 flex flex-col gap-1.5 text-sm text-ink-soft md:mt-15 md:flex-row md:justify-between md:gap-6">
           <p id="accessibility">
-            © 2026 baysics. Made in Vancouver. Accessibility: we design to WCAG 2.2 AA. Found a barrier? Email {" "}
-            {site.accessibilityEmail}.
+            © 2026 baysics. Accessibility: we design to WCAG 2.2 AA. Found a barrier? Email{" "}
+            <a
+              href={`mailto:${site.accessibilityEmail}`}
+              className="text-ink underline underline-offset-3 transition-colors hover:text-tomato"
+            >
+              {site.accessibilityEmail}
+            </a>
+            .
           </p>
-          <a href="https://www.designingsolutions.co.in/" className={`${linkClass} inline-flex items-center gap-1.5`} target="_blank" rel="noopener noreferrer">
-            <Image src="/images/logo.webp" width={16} height={16} alt="" aria-hidden="true" />
+          <a
+            href={site.makerUrl}
+            target="_blank"
+            rel="noopener"
+            className="inline-flex min-h-11 items-center gap-2 self-start underline underline-offset-3 transition-colors hover:text-tomato md:self-auto"
+          >
+            <Image src={site.makerLogo} alt="" width={20} height={20} className="size-5 object-contain" />
             A {site.maker} product
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>
 

@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { site } from "@/lib/site";
 
 export const ogImage = {
-  url: "/og.jpg",
+  url: "/og-baysics-v6.jpg",
   width: 1200,
   height: 630,
-  alt: "baysics, the restaurant LMS: Train your whole team to do it your way.",
+  alt: "baysics. The training app for restaurant teams.",
   type: "image/jpeg",
 };
 

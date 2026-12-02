@@ -38,14 +38,14 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur-md supports-[backdrop-filter]:bg-paper/85">
-      <div className="mx-auto flex h-16 max-w-[90rem] items-center justify-between gap-2 px-3 sm:gap-6 sm:px-7 lg:px-10">
+      <div className="mx-auto flex h-16 max-w-[90rem] items-center justify-between gap-6 px-5 sm:px-7 lg:px-10">
         <Logo />
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex gap-6.5 text-[15px]">
+          <ul className="flex gap-6.5 text-base">
             {nav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="py-2 text-ink transition-colors hover:text-tomato">
+                <Link href={item.href} className="inline-flex min-h-11 items-center text-ink transition-colors hover:text-tomato">
                   {item.label}
                 </Link>
               </li>
@@ -53,11 +53,11 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-1 sm:gap-2">
-          <ButtonA href={site.login} variant="outline" size="sm" className="hidden md:inline-flex">
+        <div className="flex items-center gap-2">
+          <ButtonA href={site.login} variant="outline" size="md" className="h-11 max-md:hidden">
             Log in
           </ButtonA>
-          <ButtonLink href="/demo" size="sm" className="max-[360px]:px-3 max-[360px]:text-[13px]">
+          <ButtonLink href="/demo" size="md" className="h-11 max-sm:hidden">
             Book a demo
           </ButtonLink>
           <button
@@ -99,6 +99,11 @@ export function Header() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <a href={site.whatsapp} className="flex min-h-13 items-center text-xl text-ink">
+                    Message us on WhatsApp
+                  </a>
+                </li>
                 <li className="md:hidden">
                   <a href={site.login} className="flex min-h-13 items-center text-xl text-ink">
                     Log in

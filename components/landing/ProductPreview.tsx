@@ -45,12 +45,12 @@ export function ProductPreview({ name, tone, screens, phone }: Props) {
   return (
     <div
       className={cn(
-        "relative flex items-center rounded-card p-4.5 sm:p-8 lg:min-h-[520px] lg:p-14",
+        "relative flex flex-col items-stretch rounded-card p-4.5 sm:p-8 xl:min-h-[520px] xl:flex-row xl:items-center xl:p-14",
         panelTone[tone],
-        phone && "mb-6 lg:mb-0",
+        phone && "max-md:items-center max-md:py-7 md:mb-6 xl:mb-0",
       )}
     >
-      <div className="flex w-full flex-col gap-3.5">
+      <div className={cn("flex w-full flex-col gap-3.5", phone && "max-md:hidden")}>
         <div className="flex flex-wrap items-center gap-2.5">
           <span className="pr-1 text-sm text-white">Try it:</span>
           <div role="group" aria-label={`Try the ${name} preview`} className="flex min-w-0 flex-wrap gap-1.5">
@@ -63,7 +63,7 @@ export function ProductPreview({ name, tone, screens, phone }: Props) {
                   aria-pressed={on}
                   onClick={() => setDesk(key)}
                   className={cn(
-                    "h-11 rounded-full border px-4.5 text-sm transition-colors md:h-10",
+                    "h-11 rounded-full border px-4.5 text-sm transition-colors",
                     on
                       ? "border-white bg-white text-ink"
                       : "border-white/45 bg-black/28 text-white hover:bg-black/42",
@@ -81,7 +81,7 @@ export function ProductPreview({ name, tone, screens, phone }: Props) {
             <i className="size-2.5 rounded-full bg-window-dot" />
             <i className="size-2.5 rounded-full bg-window-dot" />
             <i className="size-2.5 rounded-full bg-window-dot" />
-            <span className="ml-3 text-[13px] text-ink-muted">baysics</span>
+            <span className="ml-3 text-sm text-ink-muted">baysics</span>
           </div>
           <div className="relative aspect-[1800/975] bg-white">
             <AnimatePresence initial={false}>
@@ -100,7 +100,7 @@ export function ProductPreview({ name, tone, screens, phone }: Props) {
       </div>
 
       {ph && (
-        <div className="absolute -right-1.5 -bottom-5.5 w-[118px] overflow-hidden rounded-[20px] border-[5px] border-ink-deep bg-ink-deep shadow-pop sm:w-[150px] lg:-right-6.5 lg:-bottom-8.5 lg:w-[200px] lg:rounded-[28px] lg:border-[7px]">
+        <div className="relative w-[200px] self-center overflow-hidden rounded-card border-[6px] border-ink-deep bg-ink-deep shadow-pop md:-mt-[150px] md:-mr-2 md:-mb-6 md:w-[170px] md:self-end xl:absolute xl:-right-6.5 xl:-bottom-8.5 xl:m-0 xl:w-[200px] xl:border-[7px]">
           <div className="relative aspect-[780/1688]">
             <AnimatePresence initial={false}>
               <m.div key={ph} className="absolute inset-0" {...fade}>
@@ -108,13 +108,13 @@ export function ProductPreview({ name, tone, screens, phone }: Props) {
                   src={phoneScreens[ph].src}
                   alt={phoneScreens[ph].alt}
                   fill
-                  sizes="(min-width: 1024px) 190px, 140px"
+                  sizes="200px"
                   className="object-cover"
                 />
               </m.div>
             </AnimatePresence>
           </div>
-          <div role="group" aria-label={`Phone tabs for the ${name} preview`} className="absolute inset-x-0 bottom-0 flex h-[16%]">
+          <div role="group" aria-label={`Phone tabs for the ${name} preview`} className="absolute inset-x-0 bottom-0 flex h-[16%] max-md:hidden">
             {phoneKeys.map((key) => (
               <button
                 key={key}
@@ -126,6 +126,24 @@ export function ProductPreview({ name, tone, screens, phone }: Props) {
               />
             ))}
           </div>
+        </div>
+      )}
+      {ph && (
+        <div role="group" aria-label={`Phone screens for the ${name} preview`} className="mt-4 flex flex-wrap justify-center gap-1.5 md:hidden">
+          {phoneKeys.map((key) => (
+            <button
+              key={key}
+              type="button"
+              aria-pressed={key === ph}
+              onClick={() => setPh(key)}
+              className={cn(
+                "h-11 rounded-full border px-4.5 text-sm transition-colors",
+                key === ph ? "border-white bg-white text-ink" : "border-white/45 bg-black/28 text-white",
+              )}
+            >
+              {phoneScreens[key].label}
+            </button>
+          ))}
         </div>
       )}
     </div>

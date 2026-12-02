@@ -36,7 +36,7 @@ export function Turnover() {
               <h2 id="turnover-title" className="font-display text-h2 text-balance-safe">
                 Turnover is the real cost.
               </h2>
-              <p className="mt-4 max-w-[28rem] text-base leading-snug text-cream/80 md:text-lg">
+              <p className="mt-4 max-w-[28rem] text-base leading-snug text-cream/80">
                 Every time someone leaves, the next person learns your standards from scratch. In Canada, that happens
                 a lot.
               </p>
@@ -44,8 +44,8 @@ export function Turnover() {
             <dl className="grid gap-x-8 gap-y-7 sm:grid-cols-3">
               {stats.map((s, i) => (
                 <Reveal key={s.value} delay={i * 0.04} className="flex flex-col">
-                  <dt className="order-2 mt-2.5 text-[15px] leading-snug">{s.label}</dt>
-                  <dd className="order-1 font-display text-[2.5rem] leading-[0.95] text-yolk md:text-[3.25rem]">
+                  <dt className="order-2 mt-2.5 text-base leading-snug">{s.label}</dt>
+                  <dd className="order-1 font-display text-h2 leading-[0.95] text-yolk">
                     {s.value}
                   </dd>
                   <dd className="order-3 mt-2 text-xs text-cream/80">{s.source}</dd>
@@ -66,7 +66,7 @@ export function Turnover() {
                   col.on ? "border-cream bg-cream text-ink" : "border-cream/15 bg-cream/5",
                 )}
               >
-                <h3 className="text-[15px] opacity-90">{col.title}</h3>
+                <h3 className="text-base opacity-90">{col.title}</h3>
                 <ul className="mt-3">
                   {col.items.map((item) => (
                     <li
@@ -88,7 +88,7 @@ export function Turnover() {
 
       {/* Decorative marquee. Everything it says is said elsewhere on the page. */}
       <div aria-hidden="true" className="overflow-hidden bg-tomato py-5 text-cream md:py-6.5">
-        <div className="flex w-max animate-marquee items-center font-display text-[26px] leading-none whitespace-nowrap motion-reduce:animate-none md:text-4xl">
+        <div className="flex w-max animate-marquee items-center font-display text-h4 leading-none whitespace-nowrap motion-reduce:animate-none md:text-h3">
           {[0, 1].map((copy) =>
             tickerItems.map((t) => (
               <span key={`${copy}-${t.label}`} className="flex items-center">

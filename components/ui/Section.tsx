@@ -13,7 +13,7 @@ type SectionProps = ComponentProps<"section"> & { tone?: keyof typeof tones };
 export function Section({ tone = "paper", className, ...rest }: SectionProps) {
   return (
     <section
-      className={cn(tones[tone], "px-5 py-18 sm:px-7 md:py-24 lg:px-10 lg:py-32", className)}
+      className={cn(tones[tone], "px-5 py-16 sm:px-7 md:py-20 lg:px-10 lg:py-24", className)}
       {...rest}
     />
   );

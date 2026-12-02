@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { useMotionPaused } from "@/components/motion/pause";
 import { cn } from "@/lib/cn";
 
 /**
@@ -14,17 +15,26 @@ export function HeroVideo() {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [allowed, setAllowed] = useState(false);
+  const paused = useMotionPaused();
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    const update = () => setAllowed(!reduce.matches && !conn?.saveData);
-    // Let the preloaded poster paint first, then start without waiting for every
-    // page resource or an idle period (both can be delayed on slower phones).
-    const startTimer = window.setTimeout(update, 250);
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    const slow = ["slow-2g", "2g", "3g"].includes(conn?.effectiveType ?? "");
+    const update = () => setAllowed(!reduce.matches && !conn?.saveData && !slow);
+    // Start the film only once the page has loaded and the browser is idle,
+    // so it never competes with the poster, fonts or scripts.
+    let idle = 0;
+    const start = () => {
+      idle = window.requestIdleCallback ? window.requestIdleCallback(update, { timeout: 2000 }) : window.setTimeout(update, 200);
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
     reduce.addEventListener("change", update);
     return () => {
-      window.clearTimeout(startTimer);
+      window.removeEventListener("load", start);
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
+      else window.clearTimeout(idle);
       reduce.removeEventListener("change", update);
     };
   }, []);
@@ -44,7 +54,7 @@ export function HeroVideo() {
   }, [allowed]);
 
   return (
-    <div className="absolute inset-0 -z-10 block h-full w-full" aria-hidden="true">
+    <div className="absolute inset-0 -z-10" aria-hidden="true">
       <Image
         src="/media/hero-poster.jpg"
         alt=""
@@ -54,14 +64,13 @@ export function HeroVideo() {
         sizes="100vw"
         className="object-cover object-[50%_40%]"
       />
-      {allowed && (
+      {allowed && !paused && (
         <video
           ref={ref}
           muted
           loop
           playsInline
           preload="metadata"
-          poster="/media/hero-poster.jpg"
           onPlaying={() => setPlaying(true)}
           className={cn(
             "absolute inset-0 size-full object-cover object-[50%_40%] transition-opacity duration-700",

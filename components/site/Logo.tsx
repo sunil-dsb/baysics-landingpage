@@ -5,7 +5,7 @@ export function Logo({ className }: { className?: string }) {
   return (
     <Link
       href="/"
-      className={cn("font-display text-[28px] leading-none font-normal text-ink", className)}
+      className={cn("inline-flex min-h-11 items-center font-display text-h4 leading-none font-normal text-ink", className)}
       aria-label="baysics home"
     >
       baysics.

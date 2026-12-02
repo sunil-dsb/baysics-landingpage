@@ -109,26 +109,26 @@ export function Features() {
               <ProductPreview name={f.name} {...f.panel} />
             </Reveal>
             <Reveal className="min-w-0 md:max-w-xl lg:max-w-none">
-              <span className={cn("grid size-13 place-items-center rounded-[14px]", f.iconTone)}>
+              <span className={cn("grid size-13 place-items-center rounded-xl", f.iconTone)}>
                 <Icon name={f.icon} size={24} weight={1.7} />
               </span>
-              <p className="mt-6 text-[15px] text-ink-soft">{f.question}</p>
+              <p className="mt-6 text-base text-ink-soft">{f.question}</p>
               <h3 id={`${f.id}-title`} className="mt-2.5 font-display text-h3">
                 {f.title[0]}
                 <br />
                 {f.title[1]}
               </h3>
-              <p className="mt-4.5 max-w-[30em] text-base leading-normal text-ink-soft md:text-lg">{f.body}</p>
+              <p className="mt-4.5 max-w-[30em] text-base leading-normal text-ink-soft">{f.body}</p>
               <CheckList items={f.points} className="mt-6" />
             </Reveal>
           </article>
         ))}
 
-        <div className="mt-14 grid gap-3 md:mt-24 md:grid-cols-2">
+        <div className="mt-10 grid grid-cols-2 gap-2 md:mt-24 md:gap-3">
           {soon.map((s) => (
-            <div key={s.title} className="rounded-card border border-dashed border-line-strong bg-paper px-7.5 py-7">
+            <div key={s.title} className="rounded-card border border-dashed border-line-strong bg-paper p-4 md:px-7.5 md:py-7">
               <Badge>Coming soon</Badge>
-              <h3 className="mt-3 text-2xl leading-tight">{s.title}</h3>
+              <h3 className="mt-3 text-xl leading-tight">{s.title}</h3>
               <p className="mt-2.5 max-w-[440px] text-base leading-normal text-ink-soft">{s.body}</p>
             </div>
           ))}

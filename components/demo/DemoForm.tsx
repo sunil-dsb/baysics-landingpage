@@ -14,7 +14,7 @@ const locations = ["1", "2–3", "4–10", "More than 10"];
 const field =
   "h-12 w-full rounded-xl border border-line-strong bg-white px-3.5 text-base text-ink placeholder:text-ink-muted focus-visible:border-transparent focus-visible:outline-offset-1 aria-invalid:border-error";
 const label = "text-sm text-ink";
-const errorText = "text-[13px] text-error";
+const errorText = "text-sm text-error";
 
 export function DemoForm() {
   const [state, action, pending] = useActionState<DemoState, FormData>(requestDemo, { status: "idle" });
@@ -31,7 +31,7 @@ export function DemoForm() {
   }, [state]);
 
   return (
-    <div className="rounded-[24px] bg-white p-5 shadow-[0_0_0_1px_var(--color-line),0_30px_60px_-40px_rgb(55_8_8/0.35)] sm:p-9 lg:sticky lg:top-24">
+    <div className="rounded-card bg-white p-5 shadow-[0_0_0_1px_var(--color-line),0_30px_60px_-40px_rgb(55_8_8/0.35)] sm:p-9 lg:sticky lg:top-24">
       <AnimatePresence mode="wait" initial={false}>
         {state.status === "sent" ? (
           <m.div
@@ -45,7 +45,7 @@ export function DemoForm() {
             <span className="mx-auto grid size-14 place-items-center rounded-full bg-agave text-white">
               <Icon name="check" size={26} weight={2.4} />
             </span>
-            <h2 ref={doneRef} tabIndex={-1} className="mt-4.5 text-[30px] leading-tight outline-none">
+            <h2 ref={doneRef} tabIndex={-1} className="mt-4.5 text-h4 leading-tight outline-none">
               Thanks, {state.first}.
             </h2>
             <p className="mt-3 text-lead text-ink-soft">
@@ -64,10 +64,10 @@ export function DemoForm() {
             aria-labelledby="demo-form-title"
             exit={{ opacity: 0, y: -8 }}
           >
-            <h2 id="demo-form-title" className="text-[26px] leading-tight">
+            <h2 id="demo-form-title" className="text-h4 leading-tight">
               Request a demo
             </h2>
-            <p className="mt-1.5 text-[15px] text-ink-soft">Takes about two minutes.</p>
+            <p className="mt-1.5 text-base text-ink-soft">Takes about two minutes.</p>
 
             <div className="grid gap-x-3.5 sm:grid-cols-2">
               <div className="mt-4 flex flex-col gap-1.5">
@@ -190,7 +190,7 @@ export function DemoForm() {
               {pending ? "Sending…" : "Request my demo"}
             </Button>
 
-            <p className="mt-3 text-center text-[13px] text-ink-soft">
+            <p className="mt-3 text-center text-sm text-ink-soft">
               * Required. We only use your details to set up your demo. See our{" "}
               <a href={site.privacyUrl} className="text-ink underline underline-offset-2">
                 privacy policy

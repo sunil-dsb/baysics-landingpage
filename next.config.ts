@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
     deviceSizes: [390, 640, 768, 1024, 1280, 1440, 1920],
     imageSizes: [32, 48, 64, 96, 128, 192, 256, 384],
     minimumCacheTTL: 2678400,
+    // Designing Solutions logo in the footer credit
+    remotePatterns: [{ protocol: "https", hostname: "www.designingsolutions.co.in", pathname: "/logo.png" }],
   },
   turbopack: {
     rules: {

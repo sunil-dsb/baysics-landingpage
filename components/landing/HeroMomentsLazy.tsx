@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
+import { useMotionPaused } from "@/components/motion/pause";
 
 // The moments are only shown on wide screens without reduced motion, so
 // their code is split out and never downloaded on phones and tablets.
@@ -9,6 +10,7 @@ const HeroMoments = dynamic(() => import("./HeroMoments").then((m) => m.HeroMome
 
 export function HeroMomentsLazy() {
   const [show, setShow] = useState(false);
+  const paused = useMotionPaused();
 
   useEffect(() => {
     const wide = window.matchMedia("(min-width: 80rem)");
@@ -23,5 +25,5 @@ export function HeroMomentsLazy() {
     };
   }, []);
 
-  return show ? <HeroMoments /> : null;
+  return show && !paused ? <HeroMoments /> : null;
 }

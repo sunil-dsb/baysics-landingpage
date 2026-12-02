@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
+import { MobileDemoBar } from "@/components/site/MobileDemoBar";
 import { JsonLd } from "@/components/site/JsonLd";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { ogImage } from "@/lib/metadata";
@@ -64,7 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <a
           href="#main"
-          className="fixed top-3 left-4 z-50 -translate-y-24 rounded-full bg-white px-4 py-2.5 text-[15px] text-ink shadow-[0_0_0_2px_var(--color-blue)] transition-transform focus:translate-y-0"
+          className="fixed top-3 left-4 z-50 -translate-y-24 rounded-full bg-white px-4 py-2.5 text-base text-ink shadow-[0_0_0_2px_var(--color-blue)] transition-transform focus:translate-y-0"
         >
           Skip to main content
         </a>
@@ -74,6 +75,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </main>
           <Footer />
+          <MobileDemoBar />
         </MotionProvider>
         <JsonLd data={[organizationSchema, websiteSchema]} />
       </body>

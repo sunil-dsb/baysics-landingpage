@@ -10,7 +10,7 @@ export function CheckList({ items, className, size = "md" }: { items: readonly s
           key={item}
           className={cn(
             "grid grid-cols-[26px_1fr] gap-2 border-t border-line text-base leading-snug",
-            size === "md" ? "py-3 md:text-[17px]" : "py-2.75",
+            size === "md" ? "py-3 md:text-base" : "py-2.75",
           )}
         >
           <Icon name="check" size={18} weight={2.2} className="mt-0.5 text-agave" />

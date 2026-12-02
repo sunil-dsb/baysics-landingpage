@@ -19,7 +19,7 @@ export function SetupTimeline() {
             className="relative my-4 hidden size-3 rounded-full bg-ink shadow-[0_0_0_4px_var(--color-paper)] md:mb-5.5 md:block"
           />
           <div className={cn("mt-3 w-full flex-1 rounded-panel p-7 md:mt-0", tones[stage.tone])}>
-            <h3 className="text-[22px] leading-tight">{stage.title}</h3>
+            <h3 className="text-xl leading-tight">{stage.title}</h3>
             <ul className="mt-4.5">
               {stage.items.map((item) => (
                 <li key={item} className="grid grid-cols-[28px_1fr] items-start gap-2.5 py-2 text-base leading-snug">

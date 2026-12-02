@@ -31,7 +31,7 @@ export function Problems() {
         />
 
         <div className="mx-auto mt-14 max-w-[70rem]">
-          <div aria-hidden="true" className={cn("hidden pb-3 text-[15px] lg:grid", "lg:grid-cols-[200px_1fr_56px_1fr] lg:gap-3")}>
+          <div aria-hidden="true" className={cn("hidden pb-3 text-base lg:grid", "lg:grid-cols-[200px_1fr_56px_1fr] lg:gap-3")}>
             <span />
             <span className="inline-flex items-center gap-2.5 pl-6 text-peach-ink">
               <span className="grid size-6 place-items-center rounded-full bg-tomato text-white">
@@ -53,7 +53,7 @@ export function Problems() {
               <Reveal
                 as="li"
                 key={p.role}
-                className={cn("grid gap-2 rounded-[20px] bg-white p-3.5 shadow-ring md:items-stretch md:rounded-none md:bg-transparent md:p-0 md:shadow-none", grid)}
+                className={cn("grid gap-2 rounded-card bg-white p-3.5 shadow-ring md:items-stretch md:rounded-none md:bg-transparent md:p-0 md:shadow-none", grid)}
               >
                 <div className="flex items-center gap-3.5 pb-1 md:col-span-3 md:mt-4 md:pb-0 lg:col-span-1 lg:mt-0">
                   <span className="relative size-11 flex-none md:size-15">
@@ -74,23 +74,23 @@ export function Problems() {
                       <Icon name={p.icon} size={14} />
                     </span>
                   </span>
-                  <h3 className="text-[17px]">{p.role}</h3>
+                  <h3 className="text-base">{p.role}</h3>
                 </div>
 
-                <div className="rounded-[14px] bg-rose px-4 py-3.5 md:rounded-card md:px-6 md:py-5.5">
-                  <p className="mb-1 text-xs text-peach-ink md:text-[13px] lg:sr-only">Your problem</p>
-                  <p className="text-[17px] leading-snug text-rose-ink md:text-xl">{p.problem}</p>
-                  <p className="mt-1.5 text-sm leading-normal text-ink-soft md:text-[15px]">{p.problemDetail}</p>
+                <div className="rounded-xl bg-rose px-4 py-3.5 md:rounded-card md:px-6 md:py-5.5">
+                  <p className="mb-1 text-xs text-peach-ink md:text-sm lg:sr-only">Your problem</p>
+                  <p className="text-base leading-snug text-rose-ink md:text-xl">{p.problem}</p>
+                  <p className="mt-1.5 text-sm leading-normal text-ink-soft md:text-base">{p.problemDetail}</p>
                 </div>
 
                 <div aria-hidden="true" className="hidden place-items-center text-ink md:grid">
                   <Icon name="arrow" size={22} />
                 </div>
 
-                <div className="rounded-[14px] bg-mint px-4 py-3.5 md:rounded-card md:px-6 md:py-5.5">
-                  <p className="mb-1 text-xs text-agave md:text-[13px] lg:sr-only">We fix it with baysics</p>
-                  <p className="text-[17px] leading-snug text-mint-ink md:text-xl">{p.fix}</p>
-                  <p className="mt-1.5 text-sm leading-normal text-ink-soft md:text-[15px]">{p.fixDetail}</p>
+                <div className="rounded-xl bg-mint px-4 py-3.5 md:rounded-card md:px-6 md:py-5.5">
+                  <p className="mb-1 text-xs text-agave md:text-sm lg:sr-only">We fix it with baysics</p>
+                  <p className="text-base leading-snug text-mint-ink md:text-xl">{p.fix}</p>
+                  <p className="mt-1.5 text-sm leading-normal text-ink-soft md:text-base">{p.fixDetail}</p>
                 </div>
               </Reveal>
             ))}

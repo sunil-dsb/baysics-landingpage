@@ -59,15 +59,15 @@ function Plan({ plan }: { plan: (typeof plans)[number] }) {
   return (
     <div className="px-5.5 py-7 sm:px-8 lg:px-11 lg:pt-11 lg:pb-10">
       <p className="inline-flex items-center gap-2.5 text-sm text-ink-soft">
-        <span aria-hidden="true" className="grid size-7 place-items-center rounded-full bg-ink text-[13px] text-cream">
+        <span aria-hidden="true" className="grid size-7 place-items-center rounded-full bg-ink text-sm text-cream">
           {plan.step}
         </span>
         {plan.kicker}
       </p>
-      <h2 className="mt-4 text-[28px] leading-tight">{plan.name}</h2>
-      <p className="mt-5.5 flex flex-wrap items-baseline gap-x-2.5 rounded-2xl bg-paper px-5.5 py-5">
-        <span className="text-4xl leading-none tracking-[-0.01em] sm:text-[44px]">[$X]</span>
-        <span className="text-[15px] text-ink-soft">{plan.unit}</span>
+      <h2 className="mt-4 text-h4 leading-tight">{plan.name}</h2>
+      <p className="mt-5.5 flex flex-wrap items-baseline gap-x-2.5 rounded-xl bg-paper px-5.5 py-5">
+        <span className="text-h3 leading-none tracking-[-0.01em]">[$X]</span>
+        <span className="text-base text-ink-soft">{plan.unit}</span>
       </p>
       <p className="mt-4.5 text-base leading-normal text-ink-soft">{plan.body}</p>
       <CheckList items={plan.items} size="sm" className="mt-4.5" />
@@ -80,7 +80,7 @@ export default function PricingPage() {
     <>
       <section aria-labelledby="pricing-title" className="px-5 pt-14 sm:px-7 md:pt-20 lg:px-10 lg:pt-24">
         <Container className="grid items-end gap-5 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
-          <h1 id="pricing-title" className="font-display text-[clamp(2.75rem,1.6rem+4vw,4.75rem)] leading-[0.95]">
+          <h1 id="pricing-title" className="font-display text-display leading-[0.95]">
             Simple pricing.
             <br />
             We build it with you.
@@ -105,7 +105,7 @@ export default function PricingPage() {
             <Plan plan={plans[1]} />
           </div>
           <div className="flex flex-col items-start gap-4 border-t border-line bg-paper px-5.5 py-5.5 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-11">
-            <p className="text-[15px] text-ink-soft">
+            <p className="text-base text-ink-soft">
               Prices in [currency], before tax. Not sure yet? See it with your own recipe first.
             </p>
             <ButtonLink href="/demo" arrow className="flex-none">
@@ -122,7 +122,7 @@ export default function PricingPage() {
           </h2>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {included.map((it) => (
-              <li key={it.title} className="flex items-center gap-3.5 rounded-card border border-line bg-white p-5 text-[15px] leading-snug">
+              <li key={it.title} className="flex items-center gap-3.5 rounded-card border border-line bg-white p-5 text-base leading-snug">
                 <span className="grid size-10 flex-none place-items-center rounded-full bg-paper text-ink">
                   <Icon name={it.icon} size={20} weight={1.7} />
                 </span>
@@ -133,7 +133,7 @@ export default function PricingPage() {
               </li>
             ))}
           </ul>
-          <p className="mt-7 flex flex-wrap items-center justify-center gap-2.5 text-[15px] text-ink-soft">
+          <p className="mt-7 flex flex-wrap items-center justify-center gap-2.5 text-base text-ink-soft">
             <Badge>Coming soon</Badge>
             Scheduling, attendance and payroll.
           </p>
@@ -166,12 +166,12 @@ export default function PricingPage() {
       <section aria-labelledby="pricing-cta-title" className="px-3 py-18 sm:px-7 md:py-24 lg:px-10 lg:py-28">
         <Container className="flex flex-col items-start gap-8 rounded-panel bg-ink px-5.5 py-11 text-cream md:px-12 md:py-14 lg:flex-row lg:items-center lg:justify-between lg:px-16 lg:py-16">
           <div>
-            <h2 id="pricing-cta-title" className="font-display text-[clamp(2.375rem,1.6rem+2.6vw,3.5rem)] leading-none">
+            <h2 id="pricing-cta-title" className="font-display text-h2 leading-none">
               See it with your
               <br />
               own recipe.
             </h2>
-            <p className="mt-3.5 max-w-[480px] text-lg leading-normal text-cream/85">
+            <p className="mt-3.5 max-w-[480px] text-base leading-normal text-cream/85">
               A 30-minute call. We show you baysics for your team and walk you through setup and pricing.
             </p>
           </div>

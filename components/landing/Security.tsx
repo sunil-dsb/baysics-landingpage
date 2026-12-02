@@ -38,14 +38,14 @@ export function Security() {
           }
           lead="Your recipes are what make your restaurant yours. Here is who can see them, and how we protect them."
         />
-        <ul className="mt-12 grid gap-3 sm:grid-cols-2 md:mt-14 lg:grid-cols-3">
+        <ul className="mt-8 grid grid-cols-2 gap-2 sm:gap-3 md:mt-14 lg:grid-cols-3">
           {items.map((it, i) => (
-            <Reveal as="li" key={it.title} delay={(i % 3) * 0.04} className="rounded-card border border-line bg-paper p-7">
+            <Reveal as="li" key={it.title} delay={(i % 3) * 0.04} className="rounded-card border border-line bg-paper p-4 sm:p-7">
               <span className="grid size-11 place-items-center rounded-full bg-white text-ink shadow-ring">
                 <Icon name={it.icon} size={22} weight={1.7} />
               </span>
-              <h3 className="mt-4.5 text-[19px]">{it.title}</h3>
-              <p className="mt-2 text-[15px] leading-normal text-ink-soft">{it.body}</p>
+              <h3 className="mt-3 text-base sm:mt-4.5 sm:text-xl">{it.title}</h3>
+              <p className="mt-2 text-sm leading-normal text-ink-soft sm:text-base">{it.body}</p>
             </Reveal>
           ))}
         </ul>
