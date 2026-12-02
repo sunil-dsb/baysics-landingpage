@@ -65,7 +65,7 @@ export function Footer() {
           </a>
         </div>
 
-        <div className="relative" aria-hidden="true">
+        <div className="pointer-events-none relative select-none" aria-hidden="true">
           <p className="-mb-[1.5vw] mt-6 text-center font-display text-[clamp(7rem,30vw,27.5rem)] leading-[0.78] font-normal tracking-[-0.02em] md:mt-8">
             baysics
           </p>
