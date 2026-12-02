@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/Badge";
 import { cn } from "@/lib/cn";
 
 /** Time each moment stays on screen: long enough to play its whole process. */
-const INTERVAL = 4800;
+const INTERVAL = 4000;
 const ease = [0.2, 0.8, 0.2, 1] as const;
 
 /* ---------- small animation helpers (each replays when its card mounts) ---------- */
@@ -154,7 +154,16 @@ function Upload() {
           </span>
         </In>
         <Action>
-          <Swap d={1.45} from="Build my recipes" to="Building recipes…" />
+          <Swap
+            d={1.45}
+            from="Build my recipes"
+            to={
+              <span className="inline-flex items-center gap-1.5">
+                Building recipes…
+                <span aria-hidden="true" className="size-3 animate-spin rounded-full border-2 border-white/40 border-t-white" />
+              </span>
+            }
+          />
         </Action>
       </div>
     </Card>
@@ -284,33 +293,15 @@ const moments = [Upload, Ready, Assign, Message, Quiz];
 export function HeroMoments() {
   const reduce = useReducedMotion();
   const [step, setStep] = useState(0);
-  const [held, setHeld] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const hero = ref.current?.closest("section");
-    if (!hero) return;
-    const hold = () => setHeld(true);
-    const release = () => setHeld(false);
-    hero.addEventListener("pointerenter", hold);
-    hero.addEventListener("pointerleave", release);
-    hero.addEventListener("focusin", hold);
-    hero.addEventListener("focusout", release);
-    return () => {
-      hero.removeEventListener("pointerenter", hold);
-      hero.removeEventListener("pointerleave", release);
-      hero.removeEventListener("focusin", hold);
-      hero.removeEventListener("focusout", release);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (reduce || held) return;
+    if (reduce) return;
     const id = window.setInterval(() => {
       if (!document.hidden) setStep((s) => (s + 1) % moments.length);
     }, INTERVAL);
     return () => window.clearInterval(id);
-  }, [reduce, held]);
+  }, [reduce]);
 
   if (reduce) return null;
   const Moment = moments[step];
