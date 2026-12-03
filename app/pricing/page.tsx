@@ -191,7 +191,7 @@ export default function PricingPage() {
           faqSchema(pricingFaqs),
           breadcrumbSchema([
             { name: "Home", path: "/" },
-            { name: "Pricing", path: "/pricing" },
+            { name: "Pricing", path: "/demo#demo-form" },
           ]),
         ]}
       />

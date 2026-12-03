@@ -15,7 +15,7 @@ export function PricingTeaser() {
             team trains in baysics.
           </p>
         </div>
-        <ButtonLink href="/pricing" variant="ghost" arrow className="flex-none">
+        <ButtonLink href="/demo#demo-form" variant="ghost" arrow className="flex-none">
           See pricing
         </ButtonLink>
       </Container>

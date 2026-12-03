@@ -15,8 +15,8 @@ export const metadata = pageMetadata({
 
 const steps = [
   { title: "Tell us about your restaurant", body: "Just the basics, in the form." },
-  { title: "Pick a time", body: "We email you a few times that suit you." },
-  { title: "30 minutes on video", body: "We show baysics for your team and walk you through setup and pricing." },
+  { title: "30 minutes on video", body: "We show baysics for your team and how it fits your restaurant." },
+  { title: "Talk through pricing", body: "We’ll discuss pricing and setup for your restaurant." },
 ];
 
 export default function DemoPage() {

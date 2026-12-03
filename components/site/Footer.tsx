@@ -30,7 +30,7 @@ export function Footer() {
           </div>
           <div className="flex flex-col">
             <h2 className="text-ink-soft">Company</h2>
-            <Link href="/pricing" className={linkClass}>Pricing</Link>
+            <Link href="/demo#demo-form" className={linkClass}>Pricing</Link>
             <Link href="/#safe" className={linkClass}>Security</Link>
             <a href={site.whatsapp} className={linkClass}>WhatsApp us</a>
             <Link href="/demo" className={linkClass}>Book a demo</Link>
@@ -53,16 +53,6 @@ export function Footer() {
             </a>
             .
           </p>
-          <a
-            href={site.makerUrl}
-            target="_blank"
-            rel="noopener"
-            className="inline-flex min-h-11 items-center gap-2 self-start underline underline-offset-3 transition-colors hover:text-tomato md:self-auto"
-          >
-            <Image src={site.makerLogo} alt="" width={20} height={20} className="size-5 object-contain" />
-            A {site.maker} product
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
         </div>
 
         <div className="pointer-events-none relative select-none" aria-hidden="true">
